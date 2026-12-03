@@ -2,6 +2,11 @@
 
 Changes are recorded by release using MAJOR.MINOR.PATCH versioning.
 
+## v0.73.1 - 2026-12-03
+
+- Corrected the Quran reference-label audit to validate both endpoints of explicitly labelled verse ranges, with positive and negative regression cases.
+- Retained contextual links for single-verse labels. Research content, investigation counts and Quran integration are unchanged.
+
 ## v0.73.0 - 2026-11-23
 
 - Added six analytical sections and 24 references to CI-003, covering early Quranic documentary evidence, dated inscriptions, coins, distinct Sanaa parchment and Quranic papyri.
