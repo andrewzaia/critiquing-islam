@@ -24,7 +24,7 @@ Sitewide Quran verse popups display the locally hosted Arabic text, scholarly tr
 
 ## Latest research
 
-v0.73.1 corrects the reference-label audit to validate both endpoints of explicitly labelled Quran verse ranges. Automated regression cases cover shortened and extended ranges, incorrect starting verses and chapters, and existing contextual links. Research counts and the manuscript research roadmap remain unchanged.
+v0.73.1 corrects the reference-label audit to validate both endpoints of explicitly labelled Quran verse ranges. Automated regression cases cover shortened and extended ranges, incorrect starting verses and chapters, and existing contextual links. The full quality workflow now emits the required `release-gate` check on every pull request. Research counts and the manuscript research roadmap remain unchanged.
 
 v0.73.0 expands [CI-003](site/research/quran-preservation-and-manuscripts/index.html) to 51 analytical sections and 103 references. Six sections compare dated Dome of the Rock inscriptions, Umayyad dinar legends, distinct Sanaa DAM 01-29.1 parchment and Quranic papyri, separating adaptation from continuous manuscript variation. The published radiocarbon table was inspected; physical objects and full facsimiles were not independently collated. [Documentary witness audit](docs/documentary-witnesses-v0.73.0.md). The 68 manuscript comparisons, 50 investigations and one guide remain unchanged. Next: regional consonantal variants from individually located early witnesses and direct image collation where accessible.
 
