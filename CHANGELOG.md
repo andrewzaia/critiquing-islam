@@ -5,6 +5,7 @@ Changes are recorded by release using MAJOR.MINOR.PATCH versioning.
 ## v0.73.1 - 2026-12-03
 
 - Corrected the Quran reference-label audit to validate both endpoints of explicitly labelled verse ranges, with positive and negative regression cases.
+- Restored the required `release-gate` check by naming the existing full quality job accordingly and running it on every pull request, including documentation-only changes.
 - Retained contextual links for single-verse labels. Research content, investigation counts and Quran integration are unchanged.
 
 ## v0.73.0 - 2026-11-23
