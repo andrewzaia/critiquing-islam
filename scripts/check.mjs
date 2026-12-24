@@ -1621,3 +1621,37 @@ for(const phrase of ["691-692 CE","HCR10005","HCR4814","633-665 CE","653-766 CE"
 }
 if(!ci003.includes("<span>51 analytical sections</span><span>103 references</span>")||!manuscriptHtml.includes("Quotation adaptations are not counted as manuscript variants.")||!manuscriptHtml.includes("#documentary-method")) throw new Error("Documentary evidence scope or reference count regressed");
 console.log("Documentary witness scope, navigation and citation safeguards verified");
+
+ 
+// v0.74.0: protect the documented exceptions to regional rasm correspondence.
+const ci014Regional = await readFile("site/research/uthman-and-quranic-authenticity/index.html", "utf8");
+const ci014RegionalBody = ci014Regional.slice(ci014Regional.indexOf('<article class="prose longform">'), ci014Regional.indexOf('<section id="references">'));
+const ci014RegionalSources = [...ci014Regional.matchAll(/<li id="ref-(\d+)">/g)].map(m => Number(m[1]));
+const ci014RegionalCitations = [...ci014RegionalBody.matchAll(/href="#ref-(\d+)"/g)].map(m => Number(m[1]));
+if (!ci014Regional.includes('<section id="regional-exceptions">') ||
+    !ci014Regional.includes('href="#regional-exceptions"') ||
+    !ci014Regional.includes('<span>55 sections</span><span>85 references</span>') ||
+    !ci014Regional.includes('Ibn al-Jazari, §4006') ||
+    !ci014Regional.includes('Ibn al-Jazari, §4169') ||
+    !ci014Regional.includes('Ibn al-Jazari, §4101') ||
+    !ci014Regional.includes('same meaning') ||
+    !ci014Regional.includes('Textual verdict:') ||
+    !ci014Regional.includes('Historical verdict:') ||
+    !ci014Regional.includes('Biblical verdict:')) {
+  throw new Error("CI-014 regional reading exception research or separate verdicts regressed");
+}
+if (ci014RegionalSources.length !== 85 ||
+    !ci014RegionalSources.every((n, i) => n === i + 1) ||
+    ci014RegionalCitations.some(n => !ci014RegionalSources.includes(n))) {
+  throw new Error("CI-014 numbered source register or citation integrity regressed");
+}
+for (const id of ["regional-exceptions", "matrix", "finding", "references"]) {
+  if (!ci014Regional.includes('<section id="' + id + '">') || !ci014Regional.includes('href="#' + id + '"')) {
+    throw new Error("CI-014 regional reading navigation missing: " + id);
+  }
+}
+const sourceRegisterRegional = await readFile("site/sources/index.html", "utf8");
+if (!sourceRegisterRegional.includes('href="/research/uthman-and-quranic-authenticity/#regional-exceptions"')) {
+  throw new Error("CI-014 regional reading research missing from the source register");
+}
+console.log("CI-014 regional reading exceptions, exact source anchors and separate verdicts verified");
