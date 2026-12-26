@@ -35,8 +35,11 @@ for (const folder of await readdir(root, { withFileTypes: true })) {
   auditedStudies++;
   const body = html.slice(0, stop);
   const sourceTitles = new Map(
-    [...html.slice(stop).matchAll(/<li id="ref-([0-9]+)">[\s\S]*?<strong>([^<]+)<\/strong>/g)]
-      .map(match => [Number(match[1]), match[2]])
+    [...html.slice(stop).matchAll(/<li id="ref-([0-9]+)">[\s\S]*?<strong>([\s\S]*?)<\/strong>/g)]
+      .map(match => [
+        Number(match[1]),
+        match[2].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim()
+      ])
   );
   for (const paragraph of body.matchAll(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/g)) {
     const content = paragraph[1].replace(/<[^>]*>/g, " ");
