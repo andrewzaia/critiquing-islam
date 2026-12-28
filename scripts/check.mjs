@@ -1655,3 +1655,13 @@ if (!sourceRegisterRegional.includes('href="/research/uthman-and-quranic-authent
   throw new Error("CI-014 regional reading research missing from the source register");
 }
 console.log("CI-014 regional reading exceptions, exact source anchors and separate verdicts verified");
+const ci014RegionalIndices = [
+  '<span class="section-index">53 / EXCEPTIONS TO REGIONAL RASM CORRESPONDENCE</span>',
+  '<span class="section-index">54 / EVIDENCE MATRIX</span>',
+  '<span class="section-index">55 / CONCLUSION</span>',
+  '<span class="section-index">56 / SOURCE REGISTER</span>'
+];
+if (!ci014RegionalIndices.every(marker => ci014Regional.includes(marker))) {
+  throw new Error("CI-014 section index numbering drifted after regional exception insertion");
+}
+
