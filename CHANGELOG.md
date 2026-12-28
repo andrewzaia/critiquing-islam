@@ -8,6 +8,7 @@ Changes are recorded by release using MAJOR.MINOR.PATCH versioning.
 - Added Van Putten's exact Ibn al-Jazari section locators and al-Tabari's independent record of the regional forms at 43:71, including his judgement that both readings convey the same meaning.
 - Distinguished canonical reading reports from direct manuscript collation, retained the existing Quran 10:22 analysis, and added separate textual, historical and Biblical verdicts.
 - Updated the source register, README and automated research safeguards. Investigation, guide and manuscript-comparison totals and Quran integration remain unchanged.
+- Corrected the numbered section labels for the evidence matrix, conclusion and source register after inserting the new section; added a regression check for the full sequence.
 
 ## v0.73.1 - 2026-12-03
 
