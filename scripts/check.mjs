@@ -1640,7 +1640,7 @@ if (!ci014Regional.includes('<section id="regional-exceptions">') ||
     !ci014Regional.includes('Biblical verdict:')) {
   throw new Error("CI-014 regional reading exception research or separate verdicts regressed");
 }
-if (!ci014Regional.includes("Hafs and the Basran Yaʿqub") ||
+if (!ci014Regional.includes("Hafs and the Basran reader Yaʿqub") ||
     !ci014Regional.includes("other Kufans") ||
     !ci014Regional.includes("Medinans and Abu ʿAmr") ||
     !ci014Regional.includes("Ibn ʿAmir and Ibn Kathir") ||
