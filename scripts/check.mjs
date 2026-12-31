@@ -1640,7 +1640,16 @@ if (!ci014Regional.includes('<section id="regional-exceptions">') ||
     !ci014Regional.includes('Biblical verdict:')) {
   throw new Error("CI-014 regional reading exception research or separate verdicts regressed");
 }
-if (ci014RegionalSources.length !== 85 ||
+if (!ci014Regional.includes("Hafs and the Basran Yaʿqub") ||
+    !ci014Regional.includes("other Kufans") ||
+    !ci014Regional.includes("Medinans and Abu ʿAmr") ||
+    !ci014Regional.includes("Ibn ʿAmir and Ibn Kathir") ||
+    !ci014Regional.includes("§4101") ||
+    !ci014Regional.includes("pp. 450-451") ||
+    !ci014Regional.includes('id="ref-86"')) {
+  throw new Error("CI-014 Quran 40:26 canonical reading combinations or scholarly locator regressed");
+}
+if (ci014RegionalSources.length !== 86 ||
     !ci014RegionalSources.every((n, i) => n === i + 1) ||
     ci014RegionalCitations.some(n => !ci014RegionalSources.includes(n))) {
   throw new Error("CI-014 numbered source register or citation integrity regressed");
