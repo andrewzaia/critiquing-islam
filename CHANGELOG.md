@@ -2,6 +2,15 @@
 
 Changes are recorded by release using MAJOR.MINOR.PATCH versioning.
 
+## v0.74.0 - 2026-12-25
+
+- Expanded CI-014 to 55 analytical sections and 86 numbered references with a sourced examination of exceptions to regional rasm correspondence at Quran 36:35, 43:71 and 40:26.
+- Added Van Putten's exact Ibn al-Jazari section locators and al-Tabari's independent record of the regional forms at 43:71, including his judgement that both readings convey the same meaning.
+- Distinguished canonical reading reports from direct manuscript collation, retained the existing Quran 10:22 analysis, and added separate textual, historical and Biblical verdicts.
+- Expanded the Quran 40:26 comparison to distinguish four canonical combinations, including the following verb form and the case of <span lang="ar" dir="rtl">الفساد</span>, using van Putten (2022), pp. 450-451.
+- Updated the source register, README and automated research safeguards. Investigation, guide and manuscript-comparison totals and Quran integration remain unchanged.
+- Corrected the numbered section labels for the evidence matrix, conclusion and source register after inserting the new section; added a regression check for the full sequence.
+
 ## v0.73.1 - 2026-12-03
 
 - Corrected the Quran reference-label audit to validate both endpoints of explicitly labelled verse ranges, with positive and negative regression cases.
