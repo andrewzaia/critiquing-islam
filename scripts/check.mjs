@@ -1660,7 +1660,8 @@ for (const id of ["regional-exceptions", "matrix", "finding", "references"]) {
   }
 }
 const sourceRegisterRegional = await readFile("site/sources/index.html", "utf8");
-if (!sourceRegisterRegional.includes('href="/research/uthman-and-quranic-authenticity/#regional-exceptions"')) {
+if (!sourceRegisterRegional.includes('href="/research/uthman-and-quranic-authenticity/#regional-exceptions"') ||
+    !sourceRegisterRegional.includes("https://doi.org/10.1163/15685179-02903008")) {
   throw new Error("CI-014 regional reading research missing from the source register");
 }
 console.log("CI-014 regional reading exceptions, exact source anchors and separate verdicts verified");
