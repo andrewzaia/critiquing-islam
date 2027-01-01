@@ -1050,7 +1050,7 @@ for(const phrase of ["consonantal","orthographic","vocalisation","Sanaa","Sidky"
   "Déroche","Birmingham","palimpsest","Falsification test:"])
   if(!ci014.toLowerCase().includes(phrase.toLowerCase()))
     throw new Error("CI-014 missing a manuscript or reading test "+phrase);
-if(!ci014.includes("<span>55 sections</span><span>85 references</span>"))
+if(!ci014.includes("<span>55 sections</span><span>86 references</span>"))
   throw new Error("CI-014 section or reference metadata drift");
 
 // CI-014 v0.61.0: NLR Marcel 2 is not an invented reconstructed variant.
@@ -1630,7 +1630,7 @@ const ci014RegionalSources = [...ci014Regional.matchAll(/<li id="ref-(\d+)">/g)]
 const ci014RegionalCitations = [...ci014RegionalBody.matchAll(/href="#ref-(\d+)"/g)].map(m => Number(m[1]));
 if (!ci014Regional.includes('<section id="regional-exceptions">') ||
     !ci014Regional.includes('href="#regional-exceptions"') ||
-    !ci014Regional.includes('<span>55 sections</span><span>85 references</span>') ||
+    !ci014Regional.includes('<span>55 sections</span><span>86 references</span>') ||
     !ci014Regional.includes('Ibn al-Jazari, §4006') ||
     !ci014Regional.includes('Ibn al-Jazari, §4169') ||
     !ci014Regional.includes('Ibn al-Jazari, §4101') ||
